@@ -24,6 +24,7 @@ DEFAULT_STORES: list[tuple[str, str]] = [
     ("rami_levy", "רמי לוי"),
     ("carrefour", "קרפור"),
     ("yochananof", "יוחננוף"),
+    ("hatzi_hinam", "חצי חינם"),
 ]
 
 DEFAULT_RATINGS_PATH = Path(__file__).resolve().parent / "store_ratings.json"
@@ -166,12 +167,17 @@ def compute_recommendation(
         else:
             price_score = 0.0
 
+        store_summary = summary.get(key, {})
+        delivery_fee = str(store_summary.get("delivery_fee", "לא צוין"))
+        pickup_only = bool(store_summary.get("pickup_only", False))
         total_score = (w_price * price_score) + (w_goods * goods) + (w_service * service)
         rows.append(
             {
                 "key": key,
                 "label": label,
                 "price": price_val,
+                "delivery_fee": delivery_fee,
+                "pickup_only": pickup_only,
                 "price_score": price_score,
                 "goods_quality": goods,
                 "service_quality": service,
@@ -180,7 +186,10 @@ def compute_recommendation(
             }
         )
 
-    rows_sorted = sorted(rows, key=lambda x: x["total_score"], reverse=True)
+    rows_sorted = sorted(
+        rows,
+        key=lambda x: (1 if x["pickup_only"] else 0, -x["total_score"]),
+    )
     winner = rows_sorted[0] if rows_sorted else None
 
     return {
@@ -347,6 +356,7 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
             f"<tr{row_cls}>"
             f'<td class="col-idx">{rank}</td>'
             f'<td class="summary-label">{esc(row["label"])}</td>'
+            f'<td><div class="cell-sub">{esc(row["delivery_fee"])}</div></td>'
             f'<td><div class="rec-price">{price_str}</div><div class="cell-sub">ציון מחיר: {row["price_score"]:.1f} / 10</div></td>'
             f"<td>{row['goods_quality']:.1f} / 10</td>"
             f"<td>{row['service_quality']:.1f} / 10</td>"
@@ -409,9 +419,10 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     <table class="rec-table">
       <thead>
         <tr>
-          <th class="col-idx">דירוג</th>
+          <th class="col-idx">דירוג טיטנסקי</th>
           <th>רשת</th>
-          <th>סה"כ מחיר לתשלום</th>
+          <th>עלות משלוח</th>
+          <th>סה"כ מחיר (כולל משלוח)</th>
           <th>איכות סחורה</th>
           <th>איכות שירות</th>
           <th>ציון משוקלל</th>
@@ -424,9 +435,9 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     {comic_html}
   </section>"""
 
-    idx_width = "4.5%" if is_wide else "6%"
-    name_width = "19.5%" if is_wide else "24%"
-    font_size = "8.5pt" if is_wide else "9.2pt"
+    idx_width = "4%" if len(stores) >= 6 else ("4.5%" if is_wide else "6%")
+    name_width = "16%" if len(stores) >= 6 else ("19.5%" if is_wide else "24%")
+    font_size = "8.0pt" if len(stores) >= 6 else ("8.5pt" if is_wide else "9.2pt")
 
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -582,7 +593,7 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     color: #4b5563;
   }}
 
-  .rec-table th.col-idx {{ width: 7%; }}
+  .rec-table th.col-idx {{ width: 9.5%; }}
   .rec-price {{
     font-size: 10pt;
     font-weight: 700;
@@ -699,7 +710,7 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
   {notes_section}
 
   <section class="section-table">
-    <h2>{items_sec_num}. טבלת השוואת מוצרים מפורטת</h2>
+    <h2>{items_sec_num}. טבלת השוואת מוצרים מפורטת (מחירים בש"ח)</h2>
     <table>
       <thead>
         <tr>

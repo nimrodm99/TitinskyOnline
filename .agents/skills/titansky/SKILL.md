@@ -32,6 +32,7 @@ Orchestrates grocery cart building and price comparison across **שופרסל (S
 ## Guardrails
 
 - **Never** proceed to checkout or payment on any site.
+- **Always** select **home delivery ("משלוח" / "משלוח עד הבית")** — **never** select self-pickup ("איסוף עצמי").
 - **Never** run store automation unless the user actually asks to run a shopping list.
 - **Never** fabricate prices, stock statuses, or totals—every number in the comparison JSON must come directly from the store subagent's verified cart output.
 

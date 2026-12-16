@@ -1,6 +1,14 @@
 # Personal user configuration (delivery address, preferences)
 user_config.json
 
+# Personal per-store shopping list logs (may contain delivery address/slots)
+Carfur/
+HatziHinam/
+RamiLevy/
+Shufersal/
+Victory/
+Yohanaof/
+
 # Python / OS artifacts
 __pycache__/
 *.py[cod]

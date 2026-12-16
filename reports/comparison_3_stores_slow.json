@@ -1,0 +1,222 @@
+{
+  "title": "השוואת סל קניות בין 3 רשתות שיווק",
+  "subtitle": "פירוט מלא של 24 פריטים, כמויות, מחירים, חוסרים במלאי, עלויות משלוח ודירוגי איכות ושירות: שופרסל, ויקטורי ורמי לוי",
+  "footer_label": "השוואת סל קניות — שופרסל, ויקטורי ורמי לוי",
+  "execution_mode": "slow",
+  "comic_quote": "שמעו לי, אחרי שהוספנו את ה-35.90 ₪ משלוח של ויקטורי — המצב התהפך! על הנייר רמי לוי מוביל (392.11 ₪, ציון 8.38/10) — אבל חסרים לו 3 פריטים! מי רוצה לרוץ למכולת להשלים קרקרים וסקי?! ויקטורי יוצאת 438.20 ₪ כולל משלוח (ועם MAX 426.20 ₪), ושופרסל במקום השני עם סחורה ושירות 8.5/10 אבל 503.60 ₪. ואל תתנו להם לחייב אתכם על שקית!",
+  "stores": [
+    { "key": "shufersal", "label": "שופרסל" },
+    { "key": "victory", "label": "ויקטורי" },
+    { "key": "rami_levy", "label": "רמי לוי" }
+  ],
+  "items": [
+    {
+      "index": 1,
+      "name": "קרקר זהב אסם",
+      "shufersal": { "status": "in_stock", "price_text": "15.80 ₪", "quantity_note": "2 יח'" },
+      "victory": { "status": "in_stock", "price_text": "12.00 ₪", "quantity_note": "2 יח' (12×150 גרם)", "promo_note": "מבצע 2 ב-12 ₪" },
+      "rami_levy": { "status": "out_of_stock", "price_text": "חסר במלאי (0.00 ₪)", "quantity_note": "2 יח'" }
+    },
+    {
+      "index": 2,
+      "name": "סודה קינלי",
+      "shufersal": { "status": "in_stock", "price_text": "32.90 ₪", "quantity_note": "1 יח' (מארז תריסר)" },
+      "victory": { "status": "in_stock", "price_text": "29.90 ₪", "quantity_note": "1 יח' (מארז 12 × 500 מ\"ל)", "promo_note": "מבצע" },
+      "rami_levy": { "status": "in_stock", "price_text": "5.50 ₪", "quantity_note": "1 יח' (בקבוק 1.5 ליטר בודד)" }
+    },
+    {
+      "index": 3,
+      "name": "לחמניות",
+      "shufersal": { "status": "in_stock", "price_text": "16.90 ₪", "quantity_note": "1 יח' (מארז לחמניות דגנים)" },
+      "victory": { "status": "not_found", "price_text": "לא מופיע ברשימה" },
+      "rami_levy": { "status": "in_stock", "price_text": "11.70 ₪", "quantity_note": "1 יח' (ברמן 10 × 75 גרם)" }
+    },
+    {
+      "index": 4,
+      "name": "פיתות",
+      "shufersal": { "status": "in_stock", "price_text": "33.80 ₪", "quantity_note": "2 יח' (פיתות אסליות)" },
+      "victory": { "status": "in_stock", "price_text": "29.80 ₪", "quantity_note": "2 יח' (פיתות אסלי פרמיום 1000 גרם)" },
+      "rami_levy": { "status": "in_stock", "price_text": "25.40 ₪", "quantity_note": "2 יח' (פיתות \"ברמן אסלי\" 10 יח')" }
+    },
+    {
+      "index": 5,
+      "name": "חזה עוף טרי",
+      "shufersal": { "status": "in_stock", "price_text": "39.90 ₪", "quantity_note": "1 יח'" },
+      "victory": { "status": "in_stock", "price_text": "19.95 ₪", "quantity_note": "500 גרם", "promo_note": "מבצע 39.90 ₪ לק\"ג" },
+      "rami_levy": { "status": "in_stock", "price_text": "39.90 ₪", "quantity_note": "1 ק\"ג (ארוז מהדרין)" }
+    },
+    {
+      "index": 6,
+      "name": "גבינה לבנה 5%",
+      "name_note": "(רגילה/תנובה)",
+      "shufersal": { "status": "in_stock", "price_text": "11.74 ₪", "quantity_note": "1 יח'" },
+      "victory": { "status": "in_stock", "price_text": "5.87 ₪", "quantity_note": "1 יח' (250 גרם)" },
+      "rami_levy": { "status": "in_stock", "price_text": "5.80 ₪", "quantity_note": "1 יח' (תנובה 250 גרם)" }
+    },
+    {
+      "index": 7,
+      "name": "גבינה לבנה סקי 5%",
+      "shufersal": { "status": "in_stock", "price_text": "11.74 ₪", "quantity_note": "1 יח' (500 גרם)" },
+      "victory": { "status": "in_stock", "price_text": "5.87 ₪", "quantity_note": "1 יח' (250 גרם)" },
+      "rami_levy": { "status": "out_of_stock", "price_text": "חסר במלאי (0.00 ₪)", "quantity_note": "1 יח' (250 גרם)" }
+    },
+    {
+      "index": 8,
+      "name": "גבינה צהובה עמק 28%",
+      "name_note": "(400 גרם)",
+      "shufersal": { "status": "in_stock", "price_text": "כ-42.28 ₪", "quantity_note": "2 יח' (פרוס ארוז בפיקוח)" },
+      "victory": { "status": "in_stock", "price_text": "55.80 ₪", "quantity_note": "2 יח' (400 גרם)" },
+      "rami_levy": { "status": "in_stock", "price_text": "35.80 ₪", "quantity_note": "2 יח' (400 גרם ואקום)" }
+    },
+    {
+      "index": 9,
+      "name": "חלב 3% בקרטון (1 ליטר)",
+      "shufersal": { "status": "in_stock", "price_text": "14.70 ₪", "quantity_note": "2 יח'" },
+      "victory": { "status": "in_stock", "price_text": "14.70 ₪", "quantity_note": "2 יח' (מהדרין 1 ליטר)" },
+      "rami_levy": { "status": "in_stock", "price_text": "14.40 ₪", "quantity_note": "2 יח' (תנובה 1 ל' בד\"צ)" }
+    },
+    {
+      "index": 10,
+      "name": "קוטג' 5% שומן",
+      "shufersal": { "status": "in_stock", "price_text": "24.40 ₪", "quantity_note": "4 יח'" },
+      "victory": { "status": "in_stock", "price_text": "26.40 ₪", "quantity_note": "4 יח' (250 גרם)" },
+      "rami_levy": { "status": "in_stock", "price_text": "23.60 ₪", "quantity_note": "4 יח' (תנובה 250 ג' בד\"צ)" }
+    },
+    {
+      "index": 11,
+      "name": "כרובית מוקפאת",
+      "shufersal": { "status": "in_stock", "price_text": "35.80 ₪", "quantity_note": "2 יח'" },
+      "victory": { "status": "in_stock", "price_text": "20.00 ₪", "quantity_note": "2 יח' (שדה בשקית 700 גרם)", "promo_note": "מבצע 2 ב-20 ₪" },
+      "rami_levy": { "status": "in_stock", "price_text": "23.80 ₪", "quantity_note": "2 יח' (רמי לוי 800 גרם)" }
+    },
+    {
+      "index": 12,
+      "name": "תפרחות ברוקולי מוקפא",
+      "shufersal": { "status": "in_stock", "price_text": "26.90 ₪", "quantity_note": "1 יח'" },
+      "victory": { "status": "in_stock", "price_text": "13.90 ₪", "quantity_note": "1 יח' (שדה בשקית 700 גרם)" },
+      "rami_levy": { "status": "in_stock", "price_text": "20.00 ₪", "quantity_note": "1 יח' (סנפרוסט 800 גרם)" }
+    },
+    {
+      "index": 13,
+      "name": "בטטה",
+      "shufersal": { "status": "in_stock", "price_text": "9.90 ₪", "quantity_note": "1.00 ק\"ג (מובחרת)" },
+      "victory": { "status": "in_stock", "price_text": "10.90 ₪", "quantity_note": "1 ק\"ג" },
+      "rami_levy": { "status": "in_stock", "price_text": "9.90 ₪", "quantity_note": "1 ק\"ג" }
+    },
+    {
+      "index": 14,
+      "name": "גזר ארוז",
+      "shufersal": { "status": "in_stock", "price_text": "6.37 ₪", "quantity_note": "1 יח'" },
+      "victory": { "status": "in_stock", "price_text": "9.66 ₪", "quantity_note": "1 יח' (כ-1.4 ק\"ג)" },
+      "rami_levy": { "status": "in_stock", "price_text": "7.08 ₪", "quantity_note": "1 יח'" }
+    },
+    {
+      "index": 15,
+      "name": "עגבניות שרי מנומר",
+      "shufersal": { "status": "in_stock", "price_text": "12.90 ₪", "quantity_note": "1 יח' (מארז)" },
+      "victory": { "status": "in_stock", "price_text": "15.00 ₪", "quantity_note": "500 גרם (ישראל תפזורת)" },
+      "rami_levy": { "status": "in_stock", "price_text": "24.48 ₪", "quantity_note": "1 יח'" }
+    },
+    {
+      "index": 16,
+      "name": "מלפפון",
+      "shufersal": { "status": "in_stock", "price_text": "8.90 ₪", "quantity_note": "1.00 ק\"ג" },
+      "victory": { "status": "in_stock", "price_text": "9.90 ₪", "quantity_note": "1 ק\"ג" },
+      "rami_levy": { "status": "in_stock", "price_text": "8.90 ₪", "quantity_note": "1 ק\"ג" }
+    },
+    {
+      "index": 17,
+      "name": "עגבניה מגי",
+      "shufersal": { "status": "in_stock", "price_text": "25.87 ₪", "quantity_note": "1 יח' (מובחרת ארוזה)" },
+      "victory": { "status": "in_stock", "price_text": "8.45 ₪", "quantity_note": "500 גרם" },
+      "rami_levy": { "status": "in_stock", "price_text": "16.20 ₪", "quantity_note": "1 יח'" }
+    },
+    {
+      "index": 18,
+      "name": "פלפל אדום",
+      "shufersal": { "status": "in_stock", "price_text": "13.35 ₪", "quantity_note": "1.50 ק\"ג" },
+      "victory": { "status": "in_stock", "price_text": "13.35 ₪", "quantity_note": "1.5 ק\"ג" },
+      "rami_levy": { "status": "in_stock", "price_text": "13.35 ₪", "quantity_note": "1.5 ק\"ג" }
+    },
+    {
+      "index": 19,
+      "name": "פלפל כתום",
+      "shufersal": { "status": "in_stock", "price_text": "14.85 ₪", "quantity_note": "1.50 ק\"ג" },
+      "victory": { "status": "in_stock", "price_text": "16.35 ₪", "quantity_note": "1.5 ק\"ג" },
+      "rami_levy": { "status": "in_stock", "price_text": "15.00 ₪", "quantity_note": "1.5 ק\"ג" }
+    },
+    {
+      "index": 20,
+      "name": "קלמנטינה",
+      "shufersal": { "status": "in_stock", "price_text": "9.90 ₪", "quantity_note": "1.00 ק\"ג" },
+      "victory": { "status": "in_stock", "price_text": "6.90 ₪", "quantity_note": "1 ק\"ג" },
+      "rami_levy": { "status": "in_stock", "price_text": "7.00 ₪", "quantity_note": "1 ק\"ג" }
+    },
+    {
+      "index": 21,
+      "name": "יוגורט דנונה 3% (שמינייה)",
+      "shufersal": { "status": "in_stock", "price_text": "20.50 ₪", "quantity_note": "1 יח' (ביו, 8 × 150 גרם)" },
+      "victory": { "status": "in_stock", "price_text": "20.90 ₪", "quantity_note": "1 יח' (ביו, 8 × 150 גרם)" },
+      "rami_levy": { "status": "out_of_stock", "price_text": "חסר במלאי (0.00 ₪)", "quantity_note": "1 יח' (מעודן ללא סוכר)" }
+    },
+    {
+      "index": 22,
+      "name": "יוגורט עיזים לשתייה",
+      "name_note": "צוריאל (500 מ\"ל/גרם)",
+      "shufersal": { "status": "in_stock", "price_text": "17.90 ₪", "quantity_note": "1 יח' (500 גרם)" },
+      "victory": { "status": "in_stock", "price_text": "17.90 ₪", "quantity_note": "1 יח' (500 מ\"ל)" },
+      "rami_levy": { "status": "in_stock", "price_text": "17.40 ₪", "quantity_note": "1 יח' (3%, 500 מ\"ל)" }
+    },
+    {
+      "index": 23,
+      "name": "רביעיית טונה במי מלח",
+      "shufersal": { "status": "in_stock", "price_text": "25.50 ₪", "quantity_note": "1 יח' (פילטונה, 4 × 158 גרם)" },
+      "victory": { "status": "in_stock", "price_text": "21.90 ₪", "quantity_note": "1 יח' (ויקטורי, 4 יח')", "promo_note": "למועדון MAX: 9.90 ₪" },
+      "rami_levy": { "status": "in_stock", "price_text": "20.20 ₪", "quantity_note": "1 יח' (ויליגר 392 גרם)" }
+    },
+    {
+      "index": 24,
+      "name": "פסטה ספגטי מס' 8 אסם",
+      "name_note": "(500 גרם)",
+      "shufersal": { "status": "in_stock", "price_text": "19.50 ₪", "quantity_note": "3 יח'" },
+      "victory": { "status": "in_stock", "price_text": "16.90 ₪", "quantity_note": "3 יח'", "promo_note": "מבצע 3 ב-16.90 ₪" },
+      "rami_levy": { "status": "in_stock", "price_text": "10.80 ₪", "quantity_note": "3 יח'" }
+    }
+  ],
+  "summary": {
+    "shufersal": {
+      "available_items": "24 מתוך 24 פריטים",
+      "products_subtotal": "467.70 ₪ (לפי סיכום סל)",
+      "delivery_fee": "35.90 ₪",
+      "promo_savings": "24.60 ₪",
+      "total_payable": "503.60 ₪ (כולל משלוח)",
+      "total_numeric": 503.60
+    },
+    "victory": {
+      "available_items": "23 פריטים (ללא לחמניות)",
+      "products_subtotal": "402.30 ₪ (למועדון MAX: 390.30 ₪)",
+      "delivery_fee": "35.90 ₪",
+      "promo_savings": "כלול במחירי המבצע בשורות",
+      "total_payable": "438.20 ₪ (כולל משלוח; MAX: 426.20 ₪)",
+      "total_numeric": 438.20
+    },
+    "rami_levy": {
+      "available_items": "21 פריטים (3 חסרים במלאי)",
+      "products_subtotal": "356.21 ₪",
+      "delivery_fee": "35.90 ₪",
+      "promo_savings": "לא צוין",
+      "total_payable": "392.11 ₪ (כולל משלוח)",
+      "total_numeric": 392.11
+    }
+  },
+  "key_notes": [
+    {
+      "title": "מוצרים חסרים במלאי",
+      "body": "ברמי לוי 3 פריטים מסומנים כחסרים במלאי ואינם מחויבים בסכום הסופי (דנונה שמינייה, גבינה לבנה סקי וקרקר זהב). בויקטורי מארז הלחמניות אינו מופיע ברשימה."
+    },
+    {
+      "title": "הבדלי אריזה ומשקל",
+      "body": "בסודה קינלי — שופרסל וויקטורי כוללים מארז תריסר (29.90–32.90 ₪), בעוד שברמי לוי מופיע בקבוק בודד של 1.5 ליטר (5.50 ₪). בחזה עוף ובעגבניה מגי — בויקטורי חושבו 500 גרם לעומת 1 ק\"ג / מארז מלא ברשתות האחרות. בגבינה לבנה — בשופרסל סקי 500 גרם (11.74 ₪) לעומת אריזות 250 גרם בויקטורי וברמי לוי."
+    }
+  ]
+}

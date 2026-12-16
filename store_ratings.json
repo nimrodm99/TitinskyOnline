@@ -1,0 +1,44 @@
+{
+  "weights": {
+    "price": 0.5,
+    "goods_quality": 0.25,
+    "service_quality": 0.25
+  },
+  "stores": {
+    "shufersal": {
+      "label": "שופרסל",
+      "goods_quality": 8.5,
+      "service_quality": 8.5,
+      "source": "הערכה ראשונית (ביקורות צרכנים)",
+      "notes": "אריזה ומשלוחים אמינים, איכות תוצרת טרייה גבוהה יחסית"
+    },
+    "victory": {
+      "label": "ויקטורי",
+      "goods_quality": 7.5,
+      "service_quality": 7.0,
+      "source": "הערכה ראשונית (ביקורות צרכנים)",
+      "notes": "מבצעים טובים, איכות ושירות ממוצעים"
+    },
+    "rami_levy": {
+      "label": "רמי לוי",
+      "goods_quality": 7.0,
+      "service_quality": 6.5,
+      "source": "הערכה ראשונית (ביקורות צרכנים)",
+      "notes": "מחירים נמוכים, נטייה ליותר חוסרים במלאי וזמינות משלוחים"
+    },
+    "carrefour": {
+      "label": "קרפור",
+      "goods_quality": 7.5,
+      "service_quality": 7.5,
+      "source": "הערכה ראשונית (ביקורות צרכנים)",
+      "notes": "מותג פרטי משתלם וממשק נוח, שירות טוב"
+    },
+    "yochananof": {
+      "label": "יוחננוף",
+      "goods_quality": 8.0,
+      "service_quality": 7.5,
+      "source": "הערכה ראשונית (ביקורות צרכנים)",
+      "notes": "מחירים חזקים בסלים גדולים ואיכות סחורה טובה"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "title": "השוואת סל קניות בין 5 רשתות שיווק",
+  "subtitle": "פירוט מלא של 5 פריטים (דוגמה), כמויות, מחירים, חוסרים במלאי, עלויות משלוח ודירוגי איכות ושירות: שופרסל, ויקטורי, רמי לוי, קרפור ויוחננוף",
+  "items": [
+    {
+      "index": 1,
+      "name": "קרקר זהב אסם",
+      "shufersal": { "status": "in_stock", "price_text": "15.80 ₪", "quantity_note": "2 יח'" },
+      "victory": { "status": "in_stock", "price_text": "12.00 ₪", "quantity_note": "2 יח' (12×150 גרם)", "promo_note": "מבצע 2 ב-12 ₪" },
+      "rami_levy": { "status": "out_of_stock", "price_text": "חסר במלאי (0.00 ₪)", "quantity_note": "2 יח'" },
+      "carrefour": { "status": "in_stock", "price_text": "13.80 ₪", "quantity_note": "2 יח'" },
+      "yochananof": { "status": "in_stock", "price_text": "12.90 ₪", "quantity_note": "2 יח'" }
+    },
+    {
+      "index": 2,
+      "name": "סודה קינלי",
+      "shufersal": { "status": "in_stock", "price_text": "32.90 ₪", "quantity_note": "1 יח' (מארז תריסר)" },
+      "victory": { "status": "in_stock", "price_text": "29.90 ₪", "quantity_note": "1 יח' (מארז 12 × 500 מ\"ל)", "promo_note": "מבצע" },
+      "rami_levy": { "status": "in_stock", "price_text": "5.50 ₪", "quantity_note": "1 יח' (בקבוק 1.5 ליטר בודד)" },
+      "carrefour": { "status": "in_stock", "price_text": "30.90 ₪", "quantity_note": "1 יח' (מארז תריסר)" },
+      "yochananof": { "status": "in_stock", "price_text": "28.90 ₪", "quantity_note": "1 יח' (מארז תריסר)" }
+    },
+    {
+      "index": 3,
+      "name": "לחמניות",
+      "shufersal": { "status": "in_stock", "price_text": "16.90 ₪", "quantity_note": "1 יח' (מארז לחמניות דגנים)" },
+      "victory": { "status": "not_found", "price_text": "לא מופיע ברשימה" },
+      "rami_levy": { "status": "in_stock", "price_text": "11.70 ₪", "quantity_note": "1 יח' (ברמן 10 × 75 גרם)" },
+      "carrefour": { "status": "in_stock", "price_text": "14.90 ₪", "quantity_note": "1 יח' (מארז 10 יח')" },
+      "yochananof": { "status": "in_stock", "price_text": "12.50 ₪", "quantity_note": "1 יח' (מארז 10 יח')" }
+    },
+    {
+      "index": 4,
+      "name": "חלב 3% בקרטון (1 ליטר)",
+      "shufersal": { "status": "in_stock", "price_text": "14.70 ₪", "quantity_note": "2 יח'" },
+      "victory": { "status": "in_stock", "price_text": "14.70 ₪", "quantity_note": "2 יח' (מהדרין 1 ליטר)" },
+      "rami_levy": { "status": "in_stock", "price_text": "14.40 ₪", "quantity_note": "2 יח' (תנובה 1 ל' בד\"צ)" },
+      "carrefour": { "status": "in_stock", "price_text": "14.70 ₪", "quantity_note": "2 יח'" },
+      "yochananof": { "status": "in_stock", "price_text": "14.40 ₪", "quantity_note": "2 יח'" }
+    },
+    {
+      "index": 5,
+      "name": "רביעיית טונה במי מלח",
+      "shufersal": { "status": "in_stock", "price_text": "25.50 ₪", "quantity_note": "1 יח' (פילטונה, 4 × 158 גרם)" },
+      "victory": { "status": "in_stock", "price_text": "21.90 ₪", "quantity_note": "1 יח' (ויקטורי, 4 יח')", "promo_note": "למועדון MAX: 9.90 ₪" },
+      "rami_levy": { "status": "in_stock", "price_text": "20.20 ₪", "quantity_note": "1 יח' (ויליגר 392 גרם)" },
+      "carrefour": { "status": "in_stock", "price_text": "22.90 ₪", "quantity_note": "1 יח' (4 יח')" },
+      "yochananof": { "status": "in_stock", "price_text": "19.90 ₪", "quantity_note": "1 יח' (4 יח')" }
+    }
+  ],
+  "summary": {
+    "shufersal": {
+      "available_items": "5 מתוך 5 פריטים",
+      "products_subtotal": "105.80 ₪",
+      "delivery_fee": "35.90 ₪",
+      "promo_savings": "לא צוין",
+      "total_payable": "141.70 ₪ (כולל משלוח)",
+      "total_numeric": 141.70
+    },
+    "victory": {
+      "available_items": "4 פריטים (ללא לחמניות)",
+      "products_subtotal": "78.50 ₪",
+      "delivery_fee": "29.90 ₪",
+      "promo_savings": "כלול במבצעים",
+      "total_payable": "108.40 ₪ (כולל משלוח)",
+      "total_numeric": 108.40
+    },
+    "rami_levy": {
+      "available_items": "4 פריטים (1 חסר במלאי)",
+      "products_subtotal": "51.80 ₪",
+      "delivery_fee": "35.90 ₪",
+      "promo_savings": "לא צוין",
+      "total_payable": "87.70 ₪ (כולל משלוח)",
+      "total_numeric": 87.70
+    },
+    "carrefour": {
+      "available_items": "5 מתוך 5 פריטים",
+      "products_subtotal": "97.20 ₪",
+      "delivery_fee": "29.90 ₪",
+      "promo_savings": "לא צוין",
+      "total_payable": "127.10 ₪ (כולל משלוח)",
+      "total_numeric": 127.10
+    },
+    "yochananof": {
+      "available_items": "5 מתוך 5 פריטים",
+      "products_subtotal": "88.60 ₪",
+      "delivery_fee": "30.00 ₪",
+      "promo_savings": "לא צוין",
+      "total_payable": "118.60 ₪ (כולל משלוח)",
+      "total_numeric": 118.60
+    }
+  },
+  "key_notes": [
+    {
+      "title": "מוצרים חסרים במלאי",
+      "body": "ברמי לוי קרקר זהב מסומן כחסר במלאי ואינו מחויב בסכום הסופי. בויקטורי מארז הלחמניות אינו מופיע ברשימה."
+    },
+    {
+      "title": "הבדלי אריזה ומשקל",
+      "body": "בסודה קינלי — שופרסל, ויקטורי, קרפור ויוחננוף כוללים מארז תריסר, בעוד שברמי לוי מופיע בקבוק בודד של 1.5 ליטר."
+    }
+  ]
+}

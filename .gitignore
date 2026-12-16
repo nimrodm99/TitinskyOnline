@@ -1,0 +1,8 @@
+# Personal user configuration (delivery address, preferences)
+user_config.json
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

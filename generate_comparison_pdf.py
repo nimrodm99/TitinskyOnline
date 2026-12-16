@@ -636,13 +636,14 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
   }}
 
   .comic-avatar-wrap {{
-    flex: 0 0 92px;
+    flex: 0 0 88px;
   }}
 
   .comic-avatar {{
-    width: 92px;
-    height: 92px;
+    width: 88px;
+    height: 108px;
     object-fit: cover;
+    object-position: top center;
     border-radius: 10px;
     border: 2.5px solid #1f2937;
     background: #ffffff;

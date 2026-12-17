@@ -30,11 +30,17 @@ DEFAULT_STORES: list[tuple[str, str]] = [
 DEFAULT_RATINGS_PATH = Path(__file__).resolve().parent / "store_ratings.json"
 DEFAULT_COMIC_IMAGE = Path(__file__).resolve().parent / "assets" / "titinsky_comic.jpg"
 
-EXECUTION_MODES: list[tuple[str, str]] = [
-    ("super_fast", "מצב סופר-מהיר"),
-    ("fast", "מצב מהיר"),
-    ("slow", "מצב איטי (מלא)"),
+EXECUTION_MODES: list[tuple[str, str, str]] = [
+    ("turbo", "טורבו (שקיפות המזון)", "קבצי שקיפות חוק המזון ב-Python ללא דפדפן"),
+    ("fast", "מהיר (CHP + Pricez)", "סריקה ב-CHP והשלמת חוסרים מ-Pricez"),
+    ("medium", "בינוני (סריקה מקבילית)", "5 סוכנים במקביל באתרי הסופר ללא מילוי סל"),
+    ("slow", "איטי / מלא (כל העגלות)", "מילוי ושמירת עגלה מלאה בכל 5 הרשתות"),
 ]
+
+MODE_ALIASES: dict[str, str] = {
+    "super_fast": "turbo",
+    "full": "slow",
+}
 
 BROWSER_CANDIDATES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -135,23 +141,35 @@ def extract_numeric_price(store_summary: dict[str, Any]) -> float | None:
 
 def compute_recommendation(
     stores: list[tuple[str, str]],
+    items: list[dict[str, Any]],
     summary: dict[str, Any],
     ratings_cfg: dict[str, Any],
     explicit_rec: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    """Compute weighted store scores from price, goods quality, and service quality."""
+    """Compute weighted store scores from price, goods quality, service quality, and completeness."""
     weights = ratings_cfg.get("weights", {})
     w_price = float(weights.get("price", 0.5))
     w_goods = float(weights.get("goods_quality", 0.25))
     w_service = float(weights.get("service_quality", 0.25))
+    missing_penalty_per_item = 0.35
+
+    total_items = len(items)
+    found_counts: dict[str, int] = {}
+    for key, _ in stores:
+        found_counts[key] = sum(
+            1 for item in items if isinstance(item.get(key), dict) and item[key].get("status") == "in_stock"
+        )
 
     prices: dict[str, float] = {}
+    eligible_prices: dict[str, float] = {}
     for key, _ in stores:
         val = extract_numeric_price(summary.get(key, {}))
         if val is not None and val > 0:
             prices[key] = val
+            if total_items == 0 or found_counts[key] >= 0.75 * total_items:
+                eligible_prices[key] = val
 
-    min_price = min(prices.values()) if prices else None
+    min_price = min(eligible_prices.values()) if eligible_prices else (min(prices.values()) if prices else None)
     store_ratings = ratings_cfg.get("stores", {})
 
     rows: list[dict[str, Any]] = []
@@ -161,20 +179,34 @@ def compute_recommendation(
         service = float(r.get("service_quality", 7.0))
         source = str(r.get("source", "ללא מקור"))
 
-        price_val = prices.get(key)
-        if price_val is not None and min_price is not None:
-            price_score = min(10.0, 10.0 * (min_price / price_val))
-        else:
-            price_score = 0.0
-
         store_summary = summary.get(key, {})
         delivery_fee = str(store_summary.get("delivery_fee", "לא צוין"))
         pickup_only = bool(store_summary.get("pickup_only", False))
-        total_score = (w_price * price_score) + (w_goods * goods) + (w_service * service)
+
+        found = found_counts[key]
+        missing = max(0, total_items - found)
+        completeness = (found / total_items) if total_items > 0 else 1.0
+
+        price_val = prices.get(key)
+        if price_val is not None and min_price is not None:
+            if total_items > 0 and found < 0.75 * total_items:
+                price_score = min(10.0, 10.0 * (min_price / price_val)) * (completeness ** 2)
+            else:
+                price_score = min(10.0, 10.0 * (min_price / price_val))
+        else:
+            price_score = 0.0
+
+        raw_score = (w_price * price_score) + (w_goods * goods) + (w_service * service)
+        penalty = missing * missing_penalty_per_item
+        total_score = max(0.0, raw_score - penalty)
         rows.append(
             {
                 "key": key,
                 "label": label,
+                "found": found,
+                "total_items": total_items,
+                "missing": missing,
+                "penalty": penalty,
                 "price": price_val,
                 "delivery_fee": delivery_fee,
                 "pickup_only": pickup_only,
@@ -193,7 +225,7 @@ def compute_recommendation(
     winner = rows_sorted[0] if rows_sorted else None
 
     return {
-        "weights": {"price": w_price, "goods": w_goods, "service": w_service},
+        "weights": {"price": w_price, "goods": w_goods, "service": w_service, "penalty": missing_penalty_per_item},
         "rows": rows_sorted,
         "winner": winner,
         "custom_text": explicit_rec.get("summary_text") if isinstance(explicit_rec, dict) else None,
@@ -245,13 +277,37 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     )
     footer_label = esc(data.get("footer_label", f"השוואת סל קניות — {store_names_str}"))
 
-    # Mode pills in header
-    active_mode = str(data.get("execution_mode", "slow"))
-    mode_pills_html = "".join(
-        f'<span class="mode-pill {"mode-active" if key == active_mode else "mode-inactive"}">{esc(label)}</span>'
-        for key, label in EXECUTION_MODES
+    # Mode cards & runtime duration badge in header
+    raw_mode = str(data.get("execution_mode", "slow"))
+    active_mode = MODE_ALIASES.get(raw_mode, raw_mode)
+    mode_cards_html = "".join(
+        f'<div class="mode-card {"mode-card-active" if key == active_mode else "mode-card-inactive"}">'
+        f'<div class="mode-card-title">{"● " if key == active_mode else ""}{esc(label)}</div>'
+        f'<div class="mode-card-desc">{esc(desc)}</div>'
+        f"</div>"
+        for key, label, desc in EXECUTION_MODES
     )
-    mode_bar_html = f'<div class="mode-bar"><span class="mode-title">מצב הרצה:</span>{mode_pills_html}</div>'
+    duration_text = data.get("execution_duration")
+    if not duration_text and data.get("duration_seconds") is not None:
+        secs = float(data["duration_seconds"])
+        if secs >= 60:
+            mins = int(secs // 60)
+            rem = int(round(secs % 60))
+            duration_text = f"{mins} דק' ו-{rem} שנ'"
+        else:
+            duration_text = f"{secs:.1f} שניות"
+    duration_badge = (
+        f'<span class="duration-badge">⏱ משך ריצה והפקת דוח: <strong>{esc(duration_text)}</strong></span>'
+        if duration_text
+        else ""
+    )
+    mode_bar_html = (
+        f'<div class="mode-header-row">'
+        f'<span class="mode-title">מצב הרצה:</span>'
+        f"{duration_badge}"
+        f"</div>"
+        f'<div class="mode-grid">{mode_cards_html}</div>'
+    )
 
     store_headers_html = "".join(f"<th>{esc(label)}</th>" for _, label in stores)
 
@@ -342,7 +398,7 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
   </section>"""
 
     # 1. Weighted Recommendation (at top of document)
-    rec = compute_recommendation(stores, summary, ratings_cfg, data.get("recommendation"))
+    rec = compute_recommendation(stores, items, summary, ratings_cfg, data.get("recommendation"))
     w = rec["weights"]
     w_pct_price = int(round(w["price"] * 100))
     w_pct_goods = int(round(w["goods"] * 100))
@@ -352,10 +408,13 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     for rank, row in enumerate(rec["rows"], start=1):
         price_str = f'{row["price"]:.2f} ₪' if row["price"] is not None else "לא זמין"
         row_cls = ' class="rec-winner"' if rank == 1 else ""
+        found_cls = "status-missing" if row["missing"] >= 3 else ""
+        penalty_note = f'<div class="cell-sub">קנס חוסרים: -{row["penalty"]:.2f}</div>' if row["missing"] > 0 else ""
         rec_rows_html.append(
             f"<tr{row_cls}>"
             f'<td class="col-idx">{rank}</td>'
             f'<td class="summary-label">{esc(row["label"])}</td>'
+            f'<td class="{found_cls}"><strong>{row["found"]}/{row["total_items"]}</strong>{penalty_note}</td>'
             f'<td><div class="cell-sub">{esc(row["delivery_fee"])}</div></td>'
             f'<td><div class="rec-price">{price_str}</div><div class="cell-sub">ציון מחיר: {row["price_score"]:.1f} / 10</div></td>'
             f"<td>{row['goods_quality']:.1f} / 10</td>"
@@ -414,13 +473,14 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     <h2>1. המלצת טיטנסקי לבחירה</h2>
     <div class="rec-box">
       <div class="rec-banner">{winner_banner}</div>
-      <div class="rec-weights">משקולות חישוב: {w_pct_price}% מחיר סל, {w_pct_goods}% איכות סחורה, {w_pct_service}% איכות שירות.</div>
+      <div class="rec-weights">משקולות חישוב: {w_pct_price}% מחיר סל, {w_pct_goods}% איכות סחורה, {w_pct_service}% איכות שירות (קנס של {w["penalty"]:.2f} נק' לכל פריט חסר).</div>
     </div>
     <table class="rec-table">
       <thead>
         <tr>
           <th class="col-idx">דירוג טיטנסקי</th>
           <th>רשת</th>
+          <th>פריטים שנמצאו</th>
           <th>עלות משלוח</th>
           <th>סה"כ מחיר (כולל משלוח)</th>
           <th>איכות סחורה</th>
@@ -604,11 +664,12 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     font-weight: 600;
   }}
 
-  .mode-bar {{
+  .mode-header-row {{
     margin-top: 6px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
     flex-wrap: wrap;
   }}
 
@@ -618,23 +679,50 @@ def build_html(data: dict[str, Any], ratings_cfg: dict[str, Any]) -> str:
     color: #374151;
   }}
 
-  .mode-pill {{
+  .duration-badge {{
     font-size: 8.2pt;
-    padding: 2px 9px;
+    background-color: #f0fdf4;
+    color: #0f6b5c;
+    border: 1px solid #86efac;
     border-radius: 12px;
-    border: 1px solid #cbd5e1;
+    padding: 2px 10px;
   }}
 
-  .mode-active {{
+  .mode-grid {{
+    margin-top: 5px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }}
+
+  .mode-card {{
+    border-radius: 6px;
+    padding: 4px 7px;
+    border: 1px solid #d1d5db;
+  }}
+
+  .mode-card-active {{
     background-color: #0f6b5c;
     color: #ffffff;
     border-color: #0f6b5c;
-    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(15, 107, 92, 0.25);
   }}
 
-  .mode-inactive {{
-    background-color: #f3f4f6;
-    color: #6b7280;
+  .mode-card-inactive {{
+    background-color: #f8fafc;
+    color: #64748b;
+  }}
+
+  .mode-card-title {{
+    font-size: 8.1pt;
+    font-weight: 700;
+    margin-bottom: 1px;
+  }}
+
+  .mode-card-desc {{
+    font-size: 7.1pt;
+    line-height: 1.25;
+    opacity: 0.92;
   }}
 
   .comic-strip {{

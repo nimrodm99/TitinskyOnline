@@ -1,0 +1,758 @@
+{
+  "title": "השוואת סל קניות בין 5 רשתות — מצב טורבו (שקיפות המזון)",
+  "subtitle": "סריקת 24 פריטים מקבצי השקיפות הרשמיים (מחירים בש\"ח, ללא דפדפן)",
+  "execution_mode": "turbo",
+  "duration_seconds": 4.58,
+  "stores": [
+    {
+      "key": "shufersal",
+      "label": "שופרסל"
+    },
+    {
+      "key": "victory",
+      "label": "ויקטורי"
+    },
+    {
+      "key": "rami_levy",
+      "label": "רמי לוי"
+    },
+    {
+      "key": "carrefour",
+      "label": "קרפור"
+    },
+    {
+      "key": "hatzi_hinam",
+      "label": "חצי חינם"
+    }
+  ],
+  "items": [
+    {
+      "index": 1,
+      "name": "קרקר זהב אסם (2 יח')",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "15.80",
+        "quantity_note": "2 × קרקר זהב 150 גרם"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "15.80",
+        "quantity_note": "2 × קרקר זהב 150 גר אסם"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "11.20",
+        "quantity_note": "2 × קרקר זהב אסם 150 גרם"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "14.00",
+        "quantity_note": "2 × אסם קרקר זהב 150גרם"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 2,
+      "name": "סודה קינלי (12×500 מ\"ל)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "32.90",
+        "quantity_note": "1 × מארז תריסר קינלי סודה6 ל"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "32.90",
+        "quantity_note": "1 × מארז 12 בקבוקים קינלי סודה"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "26.10",
+        "quantity_note": "1 × קינלי סודה 500 ל 12"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "32.20",
+        "quantity_note": "1 × סודה קינלי מארז תריס"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 3,
+      "name": "לחמניות רכות (מארז)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "12.50",
+        "quantity_note": "1 × לחמניות בשקית 6*75 גרם"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "12.90",
+        "quantity_note": "1 × לחמניות 6 אנג`ל"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "9.30",
+        "quantity_note": "1 × לחמניות אנג'ל 6 יחיד"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "12.10",
+        "quantity_note": "1 × 6 לחמניות רכות אנגל"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 4,
+      "name": "פיתות 10 יח' (2 יח')",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "25.80",
+        "quantity_note": "2 × פיתות ביתי 10*100ג דגנית"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "23.80",
+        "quantity_note": "2 × 10 פיתות בטעם ביתי"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "29.80",
+        "quantity_note": "2 × מארז 10 פיתות"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "19.80",
+        "quantity_note": "2 × פיתות 10 יחידות בטעם"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 5,
+      "name": "חזה עוף טרי (1 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "41.90",
+        "quantity_note": "1 × חזה עוף טרי ארוז פרימה"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "49.90",
+        "quantity_note": "1 × פרימיום חזה עוף חצוי טרי"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "38.00",
+        "quantity_note": "1 × חזה עוף שלם טרי"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "36.90",
+        "quantity_note": "1 × חזה עוף שלם טרי ארוז"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 6,
+      "name": "גבינה לבנה 5% תנובה (250ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "5.87",
+        "quantity_note": "1 × גבינה לבנה 5% שומן 250 ג"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "5.87",
+        "quantity_note": "1 × גבינה לבנה 5% שומן 250 גר "
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "5.00",
+        "quantity_note": "1 × גבינה לבנה תנובה 5%"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "5.87",
+        "quantity_note": "1 × גבינה לבנה רכה 5% בד"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 7,
+      "name": "גבינה לבנה סקי 5% (250ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "5.87",
+        "quantity_note": "1 × גב.סקי5%לבנה מעודנת250ג"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "5.87",
+        "quantity_note": "1 × סקי גבינה לבנה 5% 250 גר"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "5.00",
+        "quantity_note": "1 × גבינה לבנה סקי 5% שו"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "5.87",
+        "quantity_note": "1 × גבינה 5% סקי 250 גרם"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 8,
+      "name": "גבינה צהובה עמק 28% (2×400ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "53.80",
+        "quantity_note": "2 × גבינת עמק פרוסה28% 400ג"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "55.80",
+        "quantity_note": "2 × גבינה צהובה 28% שומן ואקום"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "44.20",
+        "quantity_note": "2 × גבינה צהובה עמק 28%"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "51.80",
+        "quantity_note": "2 × עמק סמי 28% 400 גרם."
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 9,
+      "name": "חלב 3% בקרטון 1 ל' (2 יח')",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "14.70",
+        "quantity_note": "2 × חלב בקרטון 3% שומן 1 ל"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "14.70",
+        "quantity_note": "2 × חלב 3% מהדרין"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "12.40",
+        "quantity_note": "2 × חלב תנובה 3% שומן 1"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "14.70",
+        "quantity_note": "2 × חלב הומוגני מהדרין 3"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 10,
+      "name": "קוטג' 5% תנובה (4×250ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "24.40",
+        "quantity_note": "4 × קוטג 5% 250 גרם בעלז"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "24.40",
+        "quantity_note": "4 × קוטג' 5%"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "20.00",
+        "quantity_note": "4 × קוטג' תנובה 5% שומן"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "23.60",
+        "quantity_note": "4 × קוטג' 5% תנובה מהדרי"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 11,
+      "name": "כרובית מוקפאת (2 יח')",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "53.00",
+        "quantity_note": "2 × כרובית מוקפאת 800 גרם"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "53.80",
+        "quantity_note": "2 × כרובית מוקפאת 800 גר סנפרו"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "40.80",
+        "quantity_note": "2 × כרובית סנפרוסט 800 ג"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "47.80",
+        "quantity_note": "2 × כרובית סנפרוסט 800 ג"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 12,
+      "name": "ברוקולי מוקפא (1 יח')",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "26.90",
+        "quantity_note": "1 × תפרחות ברוקולי 800 גרם"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "26.90",
+        "quantity_note": "1 × ברוקולי 800 גר סנפרוסט"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "22.10",
+        "quantity_note": "1 × תפרחות ברוקולי סנפרו"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "25.90",
+        "quantity_note": "1 × תפרחות ברוקולי סנפרו"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × ברוקולי"
+      }
+    },
+    {
+      "index": 13,
+      "name": "בטטה (1 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × בטטה מובחרת"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "10.90",
+        "quantity_note": "1 × בטטה ישראל"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "5.80",
+        "quantity_note": "1 × בטטה"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "8.90",
+        "quantity_note": "1 × בטטה"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "5.90",
+        "quantity_note": "1 × בטטה"
+      }
+    },
+    {
+      "index": 14,
+      "name": "גזר ארוז (1 יח')",
+      "shufersal": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "6.90",
+        "quantity_note": "1 × גזר ארוז"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "3.80",
+        "quantity_note": "1 × גזר ארוז"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "4.90",
+        "quantity_note": "1 × גזר ארוז"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "3.90",
+        "quantity_note": "1 × גזר ארוז"
+      }
+    },
+    {
+      "index": 15,
+      "name": "עגבניות שרי (1 מארז)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "12.90",
+        "quantity_note": "1 × עגבניות שרי תמר"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "13.90",
+        "quantity_note": "1 × עגבניות שרי תמר ארוז"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "24.90",
+        "quantity_note": "1 × עגבניות שרי פרימיום"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "12.90",
+        "quantity_note": "1 × עגבניות שרי"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "8.90",
+        "quantity_note": "1 × עגבניות שרי -תלמים"
+      }
+    },
+    {
+      "index": 16,
+      "name": "מלפפון (1 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × מלפפון"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × מלפפון ישראל"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "7.80",
+        "quantity_note": "1 × מלפפון"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × מלפפון"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × מלפפון"
+      }
+    },
+    {
+      "index": 17,
+      "name": "עגבניה מגי (1 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "19.90",
+        "quantity_note": "1 × עגבניה מגי ארוזה (ק)"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "16.90",
+        "quantity_note": "1 × עגבניה מגי"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "4.80",
+        "quantity_note": "1 × עגבניה"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "17.90",
+        "quantity_note": "1 × עגבניה מגי"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "14.90",
+        "quantity_note": "1 × עגבניה מגי"
+      }
+    },
+    {
+      "index": 18,
+      "name": "פלפל אדום (1.5 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "13.35",
+        "quantity_note": "1.5 × פלפל אדום"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "13.35",
+        "quantity_note": "1.5 × פלפל אדום ישראל"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "5.70",
+        "quantity_note": "1.5 × פלפל אדום"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "13.35",
+        "quantity_note": "1.5 × פלפל אדום"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "11.85",
+        "quantity_note": "1.5 × פלפל אדום"
+      }
+    },
+    {
+      "index": 19,
+      "name": "פלפל כתום (1.5 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "14.85",
+        "quantity_note": "1.5 × פלפל כתום"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "16.35",
+        "quantity_note": "1.5 × פלפל כתום ישראל"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "13.20",
+        "quantity_note": "1.5 × פלפל כתום"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "14.85",
+        "quantity_note": "1.5 × פלפל כתום"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "11.85",
+        "quantity_note": "1.5 × פלפל כתום"
+      }
+    },
+    {
+      "index": 20,
+      "name": "קלמנטינה (1 ק\"ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "9.90",
+        "quantity_note": "1 × קלמנטינה 65"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "6.90",
+        "quantity_note": "1 × קלמנטינה ישראל"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "3.00",
+        "quantity_note": "1 × קלמנטינה"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "6.90",
+        "quantity_note": "1 × קלמנטינה"
+      },
+      "hatzi_hinam": {
+        "status": "in_stock",
+        "price_text": "8.90",
+        "quantity_note": "1 × קלמנטינה מיכל"
+      }
+    },
+    {
+      "index": 21,
+      "name": "יוגורט דנונה 3% שמינייה",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "20.50",
+        "quantity_note": "1 × דנונה ביו 3% 8*150 גרם"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "20.90",
+        "quantity_note": "1 × יוגורט ביו 3% 150x8 גר דנו"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "15.60",
+        "quantity_note": "1 × יוגורט דנונה ביו לבן"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "18.50",
+        "quantity_note": "1 × דנונה ביו מארז חסכון"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 22,
+      "name": "יוגורט עיזים צוריאל (500ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "17.90",
+        "quantity_note": "1 × יוגורט עיזים לשתייה500גר"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "17.90",
+        "quantity_note": "1 × יוגורט עיזים 500 גר לשתיה "
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "13.60",
+        "quantity_note": "1 × יוגורט עיזים 3% משק"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "16.40",
+        "quantity_note": "1 × צוריאל יוגורט עיזים"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 23,
+      "name": "רביעיית טונה במי מלח",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "25.90",
+        "quantity_note": "1 × טונה סטארקיסט במים4*160ג"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "25.90",
+        "quantity_note": "1 × טונה במים 160 גר רביעייה ס"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "21.30",
+        "quantity_note": "1 × טונה סטארקיסט רביעיו"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "24.90",
+        "quantity_note": "1 × טונה במים סטארקיסט ר"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    },
+    {
+      "index": 24,
+      "name": "פסטה ספגטי 8 אסם (3×500ג)",
+      "shufersal": {
+        "status": "in_stock",
+        "price_text": "19.50",
+        "quantity_note": "3 × פסטה ספגטי מס 8 אסם 500ג"
+      },
+      "victory": {
+        "status": "in_stock",
+        "price_text": "20.70",
+        "quantity_note": "3 × ספגטי 500 גר פסטה אסם"
+      },
+      "rami_levy": {
+        "status": "in_stock",
+        "price_text": "12.60",
+        "quantity_note": "3 × ספגטי מספר 8 אסם 500"
+      },
+      "carrefour": {
+        "status": "in_stock",
+        "price_text": "14.70",
+        "quantity_note": "3 × ספגטי אסם 500 גרם"
+      },
+      "hatzi_hinam": {
+        "status": "not_found",
+        "price_text": "לא נמצא בקובץ"
+      }
+    }
+  ],
+  "summary": {
+    "shufersal": {
+      "available_items": "23 מתוך 24",
+      "products_subtotal": "487.94 ₪",
+      "delivery_fee": "35.90 ₪ (הערכת אונליין)",
+      "promo_savings": "לא משוקלל בטורבו",
+      "total_payable": "523.84 ₪ (כולל משלוח משוער)",
+      "total_numeric": 523.84
+    },
+    "victory": {
+      "available_items": "24 מתוך 24",
+      "products_subtotal": "503.14 ₪",
+      "delivery_fee": "35.90 ₪ (הערכת אונליין)",
+      "promo_savings": "לא משוקלל בטורבו",
+      "total_payable": "539.04 ₪ (כולל משלוח משוער)",
+      "total_numeric": 539.04
+    },
+    "rami_levy": {
+      "available_items": "24 מתוך 24",
+      "products_subtotal": "396.00 ₪",
+      "delivery_fee": "35.90 ₪ (הערכת אונליין)",
+      "promo_savings": "לא משוקלל בטורבו",
+      "total_payable": "431.90 ₪ (כולל משלוח משוער)",
+      "total_numeric": 431.9
+    },
+    "carrefour": {
+      "available_items": "24 מתוך 24",
+      "products_subtotal": "454.64 ₪",
+      "delivery_fee": "35.90 ₪ (הערכת אונליין)",
+      "promo_savings": "לא משוקלל בטורבו",
+      "total_payable": "490.54 ₪ (כולל משלוח משוער)",
+      "total_numeric": 490.54
+    },
+    "hatzi_hinam": {
+      "available_items": "9 מתוך 24",
+      "products_subtotal": "86.00 ₪",
+      "delivery_fee": "35.90 ₪ (הערכת אונליין)",
+      "promo_savings": "לא משוקלל בטורבו",
+      "total_payable": "121.90 ₪ (כולל משלוח משוער)",
+      "total_numeric": 121.9
+    }
+  },
+  "key_notes": [
+    {
+      "title": "מצב טורבו (קבצי שקיפות חוק המזון)",
+      "body": "המחירים נשלפו מקבצי PriceFull הרשמיים של הרשתות. ייתכנו פערי התאמת מוצר או חוסרי מלאי בזמן אמת — מומלץ לאמת בעגלת הרשת המנצחת."
+    }
+  ]
+}

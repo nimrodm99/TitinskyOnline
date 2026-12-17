@@ -10,6 +10,7 @@ Victory/
 Yohanaof/
 
 # Python / OS artifacts
+cache/
 __pycache__/
 *.py[cod]
 .DS_Store
